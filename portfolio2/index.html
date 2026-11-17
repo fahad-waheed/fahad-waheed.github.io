@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fahad Waheed — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="video" href="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/cloudinarry%20to%20cloudflare/202606021731-e_hqa6sn.mp4">
+<style>
+:root{--sub:#c4c4c8;--line:rgba(255,183,208,.2);--pink:#ffb7d0;--pink2:#ff8fb6;--o:#ee7f20}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden}
+body{background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+video{object-fit:cover}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+
+nav{position:fixed;z-index:50;top:0;left:0;right:0;height:88px;padding:0 clamp(20px,4.5vw,68px);display:flex;align-items:center;justify-content:space-between;transition:height .3s,background .3s}
+nav.sc{height:66px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:650;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.links{display:flex;gap:34px;font-size:15px;font-weight:600}
+.links a{opacity:.85;transition:opacity .2s,color .2s}.links a:hover{opacity:1;color:var(--pink)}
+.pill{background:#fff;color:#000;border-radius:99px;height:38px;padding:0 20px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;transition:box-shadow .25s}
+.pill:hover{box-shadow:0 0 22px rgba(255,183,208,.6)}
+.menu{display:none}
+
+/* hero (bunny video) */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(70% 60% at 70% 55%,rgba(255,143,182,.16),transparent),radial-gradient(50% 50% at 20% 80%,rgba(238,127,32,.12),transparent),#050205}
+.hero video{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+.hero video.ready{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 34%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 30%);opacity:0;transition:opacity 1.2s}
+body.show .shade{opacity:1}
+.copy{position:absolute;z-index:3;left:clamp(20px,7vw,120px);top:50%;transform:translateY(-50%);max-width:min(600px,86vw)}
+.copy>*{opacity:0;transform:translateY(-46px) scale(.92);transition:opacity .5s,transform .9s cubic-bezier(.34,1.56,.64,1)}
+body.show .copy>*{opacity:1;transform:none}
+body.show .copy>:nth-child(2){transition-delay:.12s}body.show .copy>:nth-child(3){transition-delay:.24s}
+body.show .copy>:nth-child(4){transition-delay:.36s}body.show .copy>:nth-child(5){transition-delay:.48s}
+.badge{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px;border-radius:99px;font-size:14px;color:#b7b2ae;border:1px solid transparent;background:linear-gradient(#150d08,#0c0705) padding-box,linear-gradient(45deg,#ee7f20,rgba(238,127,32,.3) 40%,rgba(238,127,32,.06)) border-box;box-shadow:inset 0 0 16px rgba(238,127,32,.16)}
+.dot{width:8px;height:8px;border-radius:50%;background:#f7c69b;box-shadow:0 0 10px 2px rgba(247,198,155,.7)}
+h1{margin-top:22px;font-size:clamp(40px,6.2vw,92px);line-height:1;font-weight:750;letter-spacing:-.035em}
+.sub{margin-top:20px;font-size:clamp(16px,1.5vw,21px);line-height:1.6;color:var(--sub);max-width:30em}
+.btns{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{height:52px;padding:0 30px;border-radius:99px;display:inline-flex;align-items:center;font-size:16px;font-weight:600;transition:box-shadow .25s,filter .25s}
+.fill{background:linear-gradient(#f28a2a,#ec7a1c);border:1px solid rgba(255,255,255,.55)}
+.fill:hover{box-shadow:0 0 32px rgba(238,127,32,.65)}
+.line{border:1px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(100deg,#8b8b8e,#b4571a) border-box}
+.line:hover{filter:brightness(1.4)}
+.stack{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:600;color:#9a9a9e}
+
+/* sections */
+main{position:relative;z-index:2;background:radial-gradient(60% 40% at 80% 8%,rgba(255,143,182,.10),transparent),radial-gradient(50% 35% at 10% 55%,rgba(238,127,32,.08),transparent),#000}
+section{padding:clamp(80px,10vw,130px) clamp(20px,7vw,110px) 0;max-width:1300px;margin:0 auto}
+h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05;font-weight:750;letter-spacing:-.03em}
+h2::after{content:"";display:block;width:64px;height:3px;margin-top:16px;border-radius:3px;background:linear-gradient(90deg,var(--pink2),var(--o))}
+.lead{margin-top:18px;color:var(--sub);font-size:clamp(16px,1.4vw,19px);line-height:1.7;max-width:38em}
+.lead strong{color:#fff;font-weight:600}
+.card{display:block;padding:28px;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:border-color .3s,box-shadow .3s}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(255,143,182,.65);box-shadow:0 18px 50px rgba(255,143,182,.15)}
+.card h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.card p,.card li{color:var(--sub);font-size:15px;line-height:1.65}
+.card ul{margin-top:12px;padding-left:18px}.card li{padding:2px 0}
+.tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:#ffd6e4}
+.sm{color:var(--pink);font-size:14px;font-weight:600;margin:8px 0 12px;display:block}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(260px,1fr) 1.5fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
+.stage{perspective:900px;display:grid;place-items:center;min-height:340px}
+.av{position:relative;width:min(300px,70vw);transform-style:preserve-3d;transition:transform .15s}
+.av svg{width:100%;display:block;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(255,143,182,.25))}
+.fb{position:absolute;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;background:rgba(20,10,14,.85);border:1px solid var(--line);color:var(--pink)}
+.fb:nth-of-type(1){top:6%;left:-14%;transform:translateZ(70px)}.fb:nth-of-type(2){top:42%;right:-16%;transform:translateZ(100px)}.fb:nth-of-type(3){bottom:8%;left:-6%;transform:translateZ(55px)}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.ci{display:grid;gap:10px;margin-top:22px;font-size:15px}
+.ci a,.ci span{display:flex;gap:12px;align-items:center;color:var(--sub);transition:color .2s}.ci a:hover{color:var(--pink)}
+.ci b{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--pink)}
+
+.two{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;perspective:1000px}
+.edu .date{display:inline-block;margin:10px 0 4px;padding:3px 12px;border-radius:99px;border:1px solid rgba(238,127,32,.6);color:#ffd2a8;font-size:13px;font-weight:600}
+
+/* skills */
+.sk{margin-top:40px;display:grid;grid-template-columns:minmax(260px,.9fr) 1.4fr;gap:22px;align-items:stretch}
+#orb{width:100%;height:100%;min-height:340px;display:block}
+.bar{margin-top:14px}.bar div:first-child{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.bar em{font-style:normal;color:var(--pink)}
+.tr{height:4px;margin-top:7px;border-radius:4px;background:rgba(255,255,255,.08)}
+.tr i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--pink2),var(--o));transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--line);color:#ffd6e4;background:rgba(255,183,208,.05)}
+.gt{font-size:13px;font-weight:700;color:var(--pink);letter-spacing:.02em}
+
+.cta{margin:40px auto 0;max-width:640px;text-align:center;padding:52px 34px}
+.cta h3{font-size:30px}.cta p{margin:12px auto 28px;max-width:30em}
+.cta .btns{justify-content:center}
+footer{margin-top:110px;padding:40px 20px 46px;text-align:center;border-top:1px solid var(--line);color:#8d8d92;font-size:14px}
+footer q{display:block;color:#bdb0b6;font-style:italic;margin-bottom:12px}
+
+.rv{opacity:0}
+.rv.in{opacity:1;animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes up{from{opacity:0;transform:translateY(34px) rotateX(10deg)}}
+
+@media (max-width:760px){
+nav{height:66px}.links,nav .pill{display:none}
+.menu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;border:0;cursor:pointer}
+.menu i,.menu i::before{display:block;width:16px;height:2px;background:#000;position:relative}
+.menu i::before{content:"";position:absolute;top:-5px}
+.links.open{display:flex;flex-direction:column;gap:0;position:absolute;right:20px;top:58px;background:#120a05;border:1px solid var(--line);border-radius:18px;padding:8px 6px;min-width:170px}
+.links.open a{padding:11px 16px}
+.copy{top:auto;bottom:34px;transform:none}
+.shade{background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.5) 45%,transparent 75%)}
+h1{font-size:42px}.btn{flex:1;justify-content:center;padding:0}
+.about,.sk{grid-template-columns:1fr}.fb{display:none}#orb{min-height:300px}
+}
+@media (prefers-reduced-motion:reduce){.copy>*,.shade{transition:none}.av svg{animation:none}.rv.in{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+
+<nav id="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32"><path d="M5 5v14a5 5 0 0 0 10 0V5M15 19v-3a5 5 0 0 1 10 0v11"/></svg>Fahad</a>
+  <div class="links" id="links"><a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <a class="pill" href="#contact">Get in Touch</a>
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><i></i></button>
+</nav>
+
+<header class="hero" id="top">
+  <video id="vid" muted playsinline autoplay preload="auto" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/cloudinarry%20to%20cloudflare/202606021731-e_hqa6sn.mp4"></video>
+  <div class="shade"></div>
+  <div class="copy">
+    <div class="badge"><span class="dot"></span>Open to internships &amp; collabs</div>
+    <h1>Fahad Waheed</h1>
+    <p class="sub">Second-year CS student at FUI exploring cybersecurity and building things like J.A.R.V.I.S, a voice assistant, and this 3D portfolio.</p>
+    <div class="btns"><a class="btn fill" href="#projects">View Projects</a><a class="btn line" href="#contact">Contact Me</a></div>
+    <div class="stack"><span>Python</span><span>Three.js</span><span>MySQL</span><span>MongoDB</span><span>Gemini API</span></div>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <h2 class="rv">About Me</h2>
+  <div class="about">
+    <div class="stage rv" id="stage">
+      <div class="av tilt" id="av">
+        <svg viewBox="0 0 200 230" aria-label="Avatar of Fahad in a bunny-ear hoodie">
+          <ellipse cx="100" cy="215" rx="62" ry="9" fill="#ff8fb6" opacity=".18"/>
+          <ellipse cx="70" cy="38" rx="15" ry="42" fill="#1b1318" stroke="#ffb7d0" stroke-width="2.5" transform="rotate(-12 70 70)"/><ellipse cx="70" cy="40" rx="7" ry="30" fill="#ffb7d0" opacity=".55" transform="rotate(-12 70 70)"/>
+          <ellipse cx="130" cy="38" rx="15" ry="42" fill="#1b1318" stroke="#ffb7d0" stroke-width="2.5" transform="rotate(12 130 70)"/><ellipse cx="130" cy="40" rx="7" ry="30" fill="#ffb7d0" opacity=".55" transform="rotate(12 130 70)"/>
+          <path d="M30 222c0-42 30-62 70-62s70 20 70 62z" fill="#1b1318" stroke="#ffb7d0" stroke-width="2.5"/>
+          <path d="M82 164l18 26 18-26" fill="none" stroke="#ee7f20" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="112" r="50" fill="#1b1318" stroke="#ffb7d0" stroke-width="2.5"/>
+          <ellipse cx="100" cy="116" rx="38" ry="38" fill="#f3d2bd"/>
+          <path d="M62 108c2-26 20-34 38-34s36 8 38 34c-10-14-24-18-38-18s-28 4-38 18z" fill="#0f0a0c"/>
+          <path d="M80 120q6 7 12 0M108 120q6 7 12 0" fill="none" stroke="#2a1a1a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M92 134q8 8 16 0" fill="none" stroke="#b5524a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="72" cy="130" r="6" fill="#ff8fb6" opacity=".55"/><circle cx="128" cy="130" r="6" fill="#ff8fb6" opacity=".55"/>
+        </svg>
+        <span class="fb">C++</span><span class="fb">Python</span><span class="fb">MySQL</span>
+      </div>
+    </div>
+    <div class="card tilt rv">
+      <p>Motivated and detail-oriented <strong>Computer Science student</strong> at Foundation University Islamabad with a strong foundation in programming, problem-solving, and database management.</p>
+      <p style="margin-top:14px">Passionate about building <strong>efficient and scalable solutions</strong> and continuously learning new technologies to grow as a software engineer. Seeking a software engineering internship to apply skills in real-world projects.</p>
+      <div class="ci">
+        <a href="mailto:fahadwaheed869@gmail.com"><b>✉</b>fahadwaheed869@gmail.com</a>
+        <a href="tel:+923706945340"><b>☎</b>+92 370-6945340</a>
+        <span><b>⌂</b>Rawalpindi, Pakistan</span>
+        <a href="https://github.com/fahad-waheed" target="_blank" rel="noopener"><b>↗</b>github.com/fahad-waheed</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2 class="rv">Education</h2>
+  <div class="two"><div class="card edu tilt rv">
+    <h3>Bachelor of Science in Computer Science (BSCS)</h3>
+    <span class="sm">Foundation University Islamabad (FUI), Rawalpindi Campus</span>
+    <span class="date">2023 — Present</span>
+    <ul><li>Relevant coursework: Object-Oriented Programming, Data Structures, Database Management Systems, Software Engineering</li><li>Actively developing practical skills through academic projects and self-driven programming practice</li><li>Currently studying and building towards a career in software engineering</li></ul>
+  </div></div>
+</section>
+
+<section id="projects">
+  <h2 class="rv">Projects</h2>
+  <div class="two">
+    <div class="card tilt rv"><h3>Student Management System</h3><div class="tags"><span>Python</span><span>MySQL</span><span>Tkinter</span><span>OOP</span></div>
+      <ul><li>Desktop app to manage student records including enrollment, grades, and attendance</li><li>Full CRUD operations with a MySQL relational database backend</li><li>Intuitive GUI built with Tkinter and a normalized database for data integrity</li></ul></div>
+    <div class="card tilt rv"><h3>Task Tracker Web Application</h3><div class="tags"><span>Python</span><span>MongoDB</span><span>REST</span><span>NoSQL</span></div>
+      <ul><li>Full-stack task management web app with multi-user support</li><li>MongoDB backend with a flexible document schema</li><li>Task creation, status tracking, priority levels, and deadlines through a RESTful API</li></ul></div>
+    <div class="card tilt rv"><h3>J.A.R.V.I.S</h3><div class="tags"><span>Python</span><span>Gemini API</span></div>
+      <ul><li>AI voice assistant that listens and answers back using Google's Gemini API</li></ul></div>
+    <div class="card tilt rv"><h3>3D Portfolio</h3><div class="tags"><span>Three.js</span><span>JavaScript</span></div>
+      <ul><li>This site: an interactive WebGL portfolio with a bunny hero, 3D cards and falling cherry blossoms</li></ul></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="rv">Technical Skills</h2>
+  <div class="sk">
+    <div class="card rv" style="padding:0;overflow:hidden"><canvas id="orb"></canvas></div>
+    <div class="two" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="card tilt rv" id="bars1"><div class="gt">Programming</div>
+        <div class="bar"><div><span>C++</span><em>95%</em></div><div class="tr"><i data-w="95"></i></div></div>
+        <div class="bar"><div><span>Python</span><em>85%</em></div><div class="tr"><i data-w="85"></i></div></div>
+        <div class="bar"><div><span>Java</span><em>80%</em></div><div class="tr"><i data-w="80"></i></div></div>
+        <div class="bar"><div><span>OOP</span><em>90%</em></div><div class="tr"><i data-w="90"></i></div></div>
+        <div class="bar"><div><span>SQL</span><em>82%</em></div><div class="tr"><i data-w="82"></i></div></div></div>
+      <div class="card tilt rv" id="bars2"><div class="gt">Databases &amp; Tools</div>
+        <div class="bar"><div><span>MySQL</span><em>82%</em></div><div class="tr"><i data-w="82"></i></div></div>
+        <div class="bar"><div><span>MongoDB</span><em>78%</em></div><div class="tr"><i data-w="78"></i></div></div>
+        <div class="bar"><div><span>Git</span><em>70%</em></div><div class="tr"><i data-w="70"></i></div></div>
+        <div class="gt" style="margin-top:22px">Core Competencies</div>
+        <div class="chips"><span>Problem Solving</span><span>Team Work</span><span>Fast Learner</span><span>Time Management</span><span>Attention to Detail</span><span>Communication</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card tilt cta rv">
+    <h3>Let's Connect</h3>
+    <p>Open to internship opportunities in software engineering, backend development, and database management.</p>
+    <div class="btns"><a class="btn fill" href="mailto:fahadwaheed869@gmail.com">Send Email</a><a class="btn line" href="https://github.com/fahad-waheed" target="_blank" rel="noopener">View GitHub</a></div>
+  </div>
+</section>
+
+<footer><q>The only way to do great work is to love what you do.</q>© 2026 Fahad Waheed · CS Student · Foundation University Islamabad</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ---- hero timing: seconds to wait before the details drop in ----
+const REVEAL_AFTER = 2.5;
+const v = document.getElementById("vid");
+let shown = false, timer = null;
+const reveal = () => { if (!shown) { shown = true; document.body.classList.add("show"); } };
+const startTimer = () => { if (!timer) timer = setTimeout(reveal, REVEAL_AFTER * 1000); };
+v.muted = true;
+v.addEventListener("playing", startTimer);
+const ready = () => v.classList.add("ready");
+["loadeddata","canplay","playing"].forEach(e => v.addEventListener(e, ready));
+if (v.readyState >= 2) ready();
+const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+v.addEventListener("canplay", go);
+document.addEventListener("click", go, { once: true });
+setTimeout(startTimer, 3000);
+
+// ---- nav ----
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("sc", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const m = document.getElementById("menu"), l = document.getElementById("links");
+m.addEventListener("click", () => m.setAttribute("aria-expanded", l.classList.toggle("open")));
+l.addEventListener("click", () => { l.classList.remove("open"); m.setAttribute("aria-expanded", "false"); });
+
+// ---- reveal + skill bars ----
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+  e.target.querySelectorAll("[data-w]").forEach((b, i) => setTimeout(() => b.style.width = b.dataset.w + "%", 250 + i * 90));
+}), { threshold: .15 });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.animationDelay = (i % 3) * .1 + "s"; io.observe(el); });
+
+// ---- 3D tilt cards ----
+document.querySelectorAll(".card.tilt").forEach(c => {
+  c.addEventListener("mousemove", e => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transition = "transform .1s";
+    c.style.transform = `perspective(700px) rotateX(${-y * 9}deg) rotateY(${x * 9}deg) translateY(-4px)`;
+  });
+  c.addEventListener("mouseleave", () => { c.style.transition = "transform .5s"; c.style.transform = ""; });
+});
+// avatar follows the mouse in 3D
+const stage = document.getElementById("stage"), av = document.getElementById("av");
+stage.addEventListener("mousemove", e => {
+  const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  av.style.transform = `rotateY(${x * 28}deg) rotateX(${-y * 22}deg)`;
+});
+stage.addEventListener("mouseleave", () => av.style.transform = "");
+
+// ---- falling cherry blossoms ----
+const pc = document.getElementById("petals"), px = pc.getContext("2d");
+let W, H, petals = [];
+const fit = () => { W = pc.width = innerWidth; H = pc.height = innerHeight; };
+fit(); addEventListener("resize", fit);
+const cols = ["#ffc2d6", "#ffb0cb", "#ff9fc0", "#ffd3e2"];
+const mk = (init) => ({ x: Math.random() * W, y: init ? Math.random() * H : -20, s: 5 + Math.random() * 8, vy: .5 + Math.random() * 1.1, ph: Math.random() * 6.28, sw: .4 + Math.random() * .9, r: Math.random() * 6.28, vr: (Math.random() - .5) * .04, fl: Math.random() * 6.28, vf: .02 + Math.random() * .04, c: cols[(Math.random() * 4) | 0], a: .55 + Math.random() * .4 });
+for (let i = 0; i < (innerWidth < 700 ? 22 : 42); i++) petals.push(mk(true));
+let t = 0;
+(function tick() {
+  px.clearRect(0, 0, W, H); t += .01;
+  for (const p of petals) {
+    p.y += p.vy; p.x += Math.sin(t * 2 + p.ph) * p.sw + .35; p.r += p.vr; p.fl += p.vf;
+    if (p.y > H + 20 || p.x > W + 30) Object.assign(p, mk(false), { x: Math.random() * W * 1.1 - W * .1 });
+    px.save(); px.translate(p.x, p.y); px.rotate(p.r); px.scale(Math.cos(p.fl), 1);
+    px.globalAlpha = p.a; px.fillStyle = p.c; const s = p.s;
+    px.beginPath(); px.moveTo(0, -s); px.bezierCurveTo(s * .95, -s * .7, s * .8, s * .7, 0, s); px.bezierCurveTo(-s * .8, s * .7, -s * .95, -s * .7, 0, -s * .55); px.fill();
+    px.restore();
+  }
+  requestAnimationFrame(tick);
+})();
+
+// ---- 3D skills orb (three.js) ----
+if (window.THREE) {
+  const cv = document.getElementById("orb"), box = cv.parentElement;
+  const rd = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  rd.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100); cam.position.z = 5.2;
+  const g = new THREE.Group(); sc.add(g);
+  g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 1), new THREE.MeshBasicMaterial({ color: 0xffb7d0, wireframe: true, transparent: true, opacity: .55 })));
+  g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.95, 0), new THREE.MeshBasicMaterial({ color: 0xee7f20, wireframe: true, transparent: true, opacity: .8 })));
+  const core = new THREE.Mesh(new THREE.SphereGeometry(.32, 24, 24), new THREE.MeshBasicMaterial({ color: 0xff8fb6 })); g.add(core);
+  const nodes = []; for (let i = 0; i < 9; i++) { const n = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 12), new THREE.MeshBasicMaterial({ color: i % 2 ? 0xffd6e4 : 0xee7f20 })); n.userData = { a: i * .7, r: 1.7 + (i % 3) * .25, s: .004 + i * .0007, y: (i - 4) * .3 }; g.add(n); nodes.push(n); }
+  const pp = new Float32Array(300); for (let i = 0; i < 300; i++) pp[i] = (Math.random() - .5) * 8;
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pp, 3));
+  sc.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffb7d0, size: .03, transparent: true, opacity: .7 })));
+  let mx = 0, my = 0, vis = false;
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; rd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  size(); addEventListener("resize", size);
+  box.addEventListener("mousemove", e => { const r = box.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
+  box.addEventListener("mouseleave", () => { mx = my = 0; });
+  new IntersectionObserver(es => vis = es[0].isIntersecting).observe(box);
+  (function loop() {
+    requestAnimationFrame(loop); if (!vis) return;
+    g.rotation.y += .004 + mx * .01; g.rotation.x += (my * .6 - g.rotation.x) * .05;
+    core.scale.setScalar(1 + Math.sin(performance.now() * .003) * .12);
+    nodes.forEach(n => { const d = n.userData; d.a += d.s * 3; n.position.set(Math.cos(d.a) * d.r, d.y, Math.sin(d.a) * d.r); });
+    rd.render(sc, cam);
+  })();
+}
+</script>
+</body>
+</html>
