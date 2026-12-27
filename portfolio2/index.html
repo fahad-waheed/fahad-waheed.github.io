@@ -67,6 +67,11 @@ h2::after{content:"";display:block;width:64px;height:3px;margin-top:16px;border-
 .tags span{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:#ffd6e4}
 .sm{color:var(--pink);font-size:14px;font-weight:600;margin:8px 0 12px;display:block}
 
+/* project highlights */
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:3px 12px;border-radius:99px;border:1px solid rgba(238,127,32,.6);color:#ffd2a8;font-size:13px;font-weight:600}
+.feat{border-color:rgba(238,127,32,.5)}.feat h3{font-size:26px}
+@media (min-width:1040px){.feat{grid-column:span 2}}
+
 /* about */
 .about{display:grid;grid-template-columns:minmax(260px,1fr) 1.5fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
 .stage{perspective:900px;display:grid;place-items:center;min-height:340px}
@@ -188,6 +193,8 @@ h1{font-size:42px}.btn{flex:1;justify-content:center;padding:0}
 <section id="projects">
   <h2 class="rv">Projects</h2>
   <div class="two">
+    <div class="card feat tilt rv"><h3>DinePulse</h3><span class="sm">Featured project · Multi-tenant restaurant management &amp; QR ordering SaaS</span><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Socket.IO</span><span>Three.js</span></div>
+      <ul><li>Multi-tenant platform for managing restaurant operations, including QR-based ordering</li><li>Restaurant owner dashboard, customer ordering and kitchen management</li><li>Custom 3D restaurant experience built with Three.js</li></ul></div>
     <div class="card tilt rv"><h3>Student Management System</h3><div class="tags"><span>Python</span><span>MySQL</span><span>Tkinter</span><span>OOP</span></div>
       <ul><li>Desktop app to manage student records including enrollment, grades, and attendance</li><li>Full CRUD operations with a MySQL relational database backend</li><li>Intuitive GUI built with Tkinter and a normalized database for data integrity</li></ul></div>
     <div class="card tilt rv"><h3>Task Tracker Web Application</h3><div class="tags"><span>Python</span><span>MongoDB</span><span>REST</span><span>NoSQL</span></div>
@@ -196,6 +203,12 @@ h1{font-size:42px}.btn{flex:1;justify-content:center;padding:0}
       <ul><li>AI voice assistant that listens and answers back using Google's Gemini API</li></ul></div>
     <div class="card tilt rv"><h3>3D Portfolio</h3><div class="tags"><span>Three.js</span><span>JavaScript</span></div>
       <ul><li>This site: an interactive WebGL portfolio with a bunny hero, 3D cards and falling cherry blossoms</li></ul></div>
+    <div class="card tilt rv"><h3>Budget Planner</h3><div class="tags"><span>Web App</span><span>Budgeting</span></div>
+      <ul><li>Web-based budget management application</li><li>Set an overall budget, create spending categories and allocate money across them</li></ul></div>
+    <div class="card tilt rv"><h3>Duty Roster Planner</h3><div class="tags"><span>Web App</span><span>Scheduling</span></div>
+      <ul><li>Web-based duty scheduling and roster management application</li><li>Designed to help organize and manage duty schedules</li></ul></div>
+    <div class="card tilt rv"><h3>CaseTrial</h3><span class="status"><span class="dot"></span>Under Production</span><div class="tags"><span>Case Management</span></div>
+      <ul><li>Case management software project, currently in development</li></ul></div>
   </div>
 </section>
 
@@ -209,7 +222,9 @@ h1{font-size:42px}.btn{flex:1;justify-content:center;padding:0}
         <div class="bar"><div><span>Python</span><em>85%</em></div><div class="tr"><i data-w="85"></i></div></div>
         <div class="bar"><div><span>Java</span><em>80%</em></div><div class="tr"><i data-w="80"></i></div></div>
         <div class="bar"><div><span>OOP</span><em>90%</em></div><div class="tr"><i data-w="90"></i></div></div>
-        <div class="bar"><div><span>SQL</span><em>82%</em></div><div class="tr"><i data-w="82"></i></div></div></div>
+        <div class="bar"><div><span>SQL</span><em>82%</em></div><div class="tr"><i data-w="82"></i></div></div>
+        <div class="gt" style="margin-top:22px">Web Technologies</div>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>React</span></div></div>
       <div class="card tilt rv" id="bars2"><div class="gt">Databases &amp; Tools</div>
         <div class="bar"><div><span>MySQL</span><em>82%</em></div><div class="tr"><i data-w="82"></i></div></div>
         <div class="bar"><div><span>MongoDB</span><em>78%</em></div><div class="tr"><i data-w="78"></i></div></div>
